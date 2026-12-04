@@ -3,11 +3,11 @@ import { useTranslation } from 'react-i18next';
 import { Linking, Pressable, View } from 'react-native';
 import { APP_VERSION, LEGAL } from '../../config';
 import { useStore } from '../../data/AppStore';
-import { exportFileName, pickJson, saveJson } from '../../data/files';
+import { pickJson } from '../../data/files';
 import { normalizeImport } from '../../data/schema';
 import { MAX_GOAL } from '../../game/rules';
 import type { AppData, Language, Settings, ThemePref } from '../../game/types';
-import { SEP } from '../../i18n/format';
+import { dayLabel, SEP } from '../../i18n/format';
 import { ensurePermission, remindersSupported } from '../../notifications';
 import { useTheme } from '../../theme/ThemeProvider';
 import { Icon } from '../../ui/Icon';
@@ -15,6 +15,7 @@ import { SheetHead, useSheet, useToast } from '../../ui/overlays';
 import { Button, Card, Field, IconButton, Segmented, Stepper, Switch } from '../../ui/primitives';
 import { T } from '../../ui/Text';
 import { Input } from '../todos/sheets';
+import { useBackupExport } from './useBackupExport';
 
 /** "07:30" ± minutes, wrapping around midnight. */
 export function shiftTime(hhmm: string, minutes: number): string {
@@ -99,14 +100,7 @@ export function SettingsSheet({ close }: { close: () => void }) {
     setPush({ [key]: on });
   };
 
-  const doExport = async () => {
-    try {
-      await saveJson(exportFileName(today), JSON.stringify(actions.exportData(), null, 2));
-      toast(t('toast.exported'));
-    } catch {
-      toast(t('toast.saveError'), 'warn');
-    }
-  };
+  const doExport = useBackupExport();
 
   const askImport = (text: string) => {
     let parsed: AppData;
@@ -276,6 +270,9 @@ export function SettingsSheet({ close }: { close: () => void }) {
         <Section title={t('settings.data')}>
           <T v="small" muted>
             {t('settings.localNote')}
+          </T>
+          <T v="smallBold" accessibilityLiveRegion="polite">
+            {settings.lastBackup ? t('settings.lastBackup', { when: dayLabel(settings.lastBackup, today) }) : t('settings.noBackup')}
           </T>
           <View style={{ flexDirection: 'row', gap: 10, flexWrap: 'wrap' }}>
             <Button kind="ghost" small icon="download" label={t('settings.export')} onPress={doExport} style={{ flexGrow: 1, flexBasis: 140 }} />

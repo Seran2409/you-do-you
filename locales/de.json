@@ -486,7 +486,9 @@
     "mindfulGoalValue_one": "{{count}} Minute pro Tag",
     "mindfulGoalValue_other": "{{count}} Minuten pro Tag",
     "mindfulReminder": "Achtsamkeits-Pause",
-    "mindfulReminderText": "Eine sanfte Erinnerung an ein paar ruhige Minuten, solange dein Tagesziel offen ist."
+    "mindfulReminderText": "Eine sanfte Erinnerung an ein paar ruhige Minuten, solange dein Tagesziel offen ist.",
+    "lastBackup": "Letzte Sicherung: {{when}}",
+    "noBackup": "Noch keine Sicherung exportiert."
   },
   "welcome": {
     "title": "Schön, dass du da bist.",
@@ -630,5 +632,14 @@
     "Auch Pausen bringen dich voran.",
     "Du bist genau richtig, so wie du bist.",
     "Schritt für Schritt wird aus Wollen Tun."
-  ]
+  ],
+  "notice": {
+    "updateTitle": "Neue Version verfügbar",
+    "updateText": "Lade neu, um die neueste Version zu nutzen.",
+    "reload": "Neu laden",
+    "backupTitle": "Zeit für eine Sicherung",
+    "backupText": "Deine letzte Sicherung ist über einen Monat alt.",
+    "backupFirst": "Deine Daten liegen nur auf diesem Gerät. Sichere sie als Datei.",
+    "later": "Später erinnern"
+  }
 }

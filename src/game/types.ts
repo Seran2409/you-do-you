@@ -94,6 +94,10 @@ export interface Settings {
   /** Mindful minutes per day for the bonus. */
   mindfulGoal?: number;
   meditation?: { minutes: number; pattern: BreathPattern; bell: boolean };
+  /** Day of the last exported backup. */
+  lastBackup?: DayKey;
+  /** The backup reminder stays hidden until this day ("Later"). */
+  backupSnoozedUntil?: DayKey;
 }
 
 /** Export/import format and the in-memory state shape. */

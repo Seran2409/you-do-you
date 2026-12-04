@@ -58,6 +58,8 @@ function normSettings(raw: unknown): Settings {
     mindfulGoal: Number.isFinite(Number(raw.mindfulGoal)) && Number(raw.mindfulGoal) >= 1 ? Math.min(120, Math.round(Number(raw.mindfulGoal))) : DEFAULT_MINDFUL_GOAL,
     meditation: normMeditation(raw.meditation, DEFAULT_MEDITATION),
     theme: raw.theme === 'light' || raw.theme === 'dark' ? raw.theme : 'system',
+    lastBackup: dayOrNull(raw.lastBackup) ?? undefined,
+    backupSnoozedUntil: dayOrNull(raw.backupSnoozedUntil) ?? undefined,
     // Imported data means the person already knows the app.
     onboarded: true,
   };

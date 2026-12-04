@@ -486,7 +486,9 @@
     "mindfulGoalValue_one": "{{count}} minute a day",
     "mindfulGoalValue_other": "{{count}} minutes a day",
     "mindfulReminder": "Mindful break",
-    "mindfulReminderText": "A gentle nudge to take a few quiet minutes while your daily goal is still open."
+    "mindfulReminderText": "A gentle nudge to take a few quiet minutes while your daily goal is still open.",
+    "lastBackup": "Last backup: {{when}}",
+    "noBackup": "No backup exported yet."
   },
   "welcome": {
     "title": "Good to have you here.",
@@ -630,5 +632,14 @@
     "Pauses move you forward too.",
     "You're just right, exactly as you are.",
     "Step by step, wanting becomes doing."
-  ]
+  ],
+  "notice": {
+    "updateTitle": "New version available",
+    "updateText": "Reload to use the latest version.",
+    "reload": "Reload",
+    "backupTitle": "Time for a backup",
+    "backupText": "Your last backup is more than a month old.",
+    "backupFirst": "Your data lives only on this device. Save it as a file.",
+    "later": "Remind me later"
+  }
 }
