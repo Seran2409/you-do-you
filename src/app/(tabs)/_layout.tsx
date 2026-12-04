@@ -1,5 +1,6 @@
 import { Slot } from 'expo-router';
 import { View } from 'react-native';
+import { Notices } from '../../features/shell/Notices';
 import { ReminderSync } from '../../features/shell/ReminderSync';
 import { TabBar, TopBar } from '../../features/shell/Shell';
 import { WelcomeGate } from '../../features/shell/Welcome';
@@ -16,6 +17,7 @@ export default function TabsLayout() {
     >
       <Slot />
       <TopBar />
+      <Notices />
       <TabBar />
       <WelcomeGate />
       <ReminderSync />
